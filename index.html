@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Perdas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="date-row">
+        <label for="report-date">DATA:</label>
+        <input type="date" id="report-date">
+      </div>
+      <h1>CONTROLE DE PERDAS</h1>
+    </header>
+
+    <div class="toolbar">
+      <button type="button" id="add-material" class="btn btn-primary">+ Adicionar material</button>
+      <button type="button" id="save-data" class="btn btn-secondary">Salvar relatório</button>
+      <button type="button" id="load-data" class="btn btn-secondary">Carregar último</button>
+      <button type="button" id="export-csv" class="btn btn-outline">Exportar CSV</button>
+      <button type="button" id="export-pdf" class="btn btn-outline">Exportar PDF</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="loss-table" id="loss-table">
+        <colgroup>
+          <col class="col-code">
+          <col class="col-material">
+          <col class="col-un">
+          <col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num">
+          <col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num">
+          <col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num"><col class="col-num">
+          <col class="col-actions">
+        </colgroup>
+        <thead>
+          <tr>
+            <th rowspan="2" class="col-code">CÓDIGO</th>
+            <th rowspan="2" class="col-material">MATERIAL</th>
+            <th rowspan="2" class="col-un">UN.<br>MEDIDA</th>
+            <th colspan="6" class="shift-header">TURNO 1<br>00H00 ÀS 06H00</th>
+            <th colspan="6" class="shift-header">TURNO 2<br>06H00 ÀS 18H00</th>
+            <th colspan="6" class="shift-header">TURNO 3<br>18H00 ÀS 00H00</th>
+            <th rowspan="2" class="col-actions">Ações</th>
+          </tr>
+          <tr class="subhead">
+            <th>Inicial</th><th>Receb.</th><th>Paletes</th><th>Utiliz.</th><th>Perda</th><th>Final</th>
+            <th>Inicial</th><th>Receb.</th><th>Paletes</th><th>Utiliz.</th><th>Perda</th><th>Final</th>
+            <th>Inicial</th><th>Receb.</th><th>Paletes</th><th>Utiliz.</th><th>Perda</th><th>Final</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Linhas de materiais inseridas via JS -->
+        </tbody>
+        <tfoot id="totals-row">
+          <!-- Totais calculados via JS -->
+        </tfoot>
+      </table>
+    </div>
+
+    <section class="operadores">
+      <h3 class="operadores-titulo">Operadores por turno</h3>
+      <div class="operadores-grid">
+        <div class="operadores-turno">
+          <span class="turno-nome">Turno 1 (00h às 06h)</span>
+          <input type="text" id="operador-t0-1" placeholder="Operador 1" class="operador-input">
+          <input type="text" id="operador-t0-2" placeholder="Operador 2" class="operador-input">
+          <input type="text" id="operador-t0-3" placeholder="Operador 3" class="operador-input">
+        </div>
+        <div class="operadores-turno">
+          <span class="turno-nome">Turno 2 (06h às 18h)</span>
+          <input type="text" id="operador-t1-1" placeholder="Operador 1" class="operador-input">
+          <input type="text" id="operador-t1-2" placeholder="Operador 2" class="operador-input">
+          <input type="text" id="operador-t1-3" placeholder="Operador 3" class="operador-input">
+        </div>
+        <div class="operadores-turno">
+          <span class="turno-nome">Turno 3 (18h às 00h)</span>
+          <input type="text" id="operador-t2-1" placeholder="Operador 1" class="operador-input">
+          <input type="text" id="operador-t2-2" placeholder="Operador 2" class="operador-input">
+          <input type="text" id="operador-t2-3" placeholder="Operador 3" class="operador-input">
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="dev-credit">Desenvolvido por <strong>Fellipe Lima</strong></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
